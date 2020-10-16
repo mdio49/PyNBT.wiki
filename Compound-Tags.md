@@ -49,7 +49,7 @@ del compound['X']
 # Creating Compounds from Python Dictionaries
 It is also possible to create compounds from Python dictionaries. This is purely implemented for syntactical convenience and shouldn't be relied upon as an actual data format. Consider the following example:
 ```
-tag = TAG_Compound.from_dict("", {
+tag = TAG_Compound.from_dict("NewComp", {
     'X': 1,
     'Y': 5,
     'Z': 7,
