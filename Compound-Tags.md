@@ -45,3 +45,39 @@ Tags can be removed from the compound using the `del` operator. For example; the
 ```
 del compound['X']
 ```
+
+# Creating Compounds from Python Dictionaries
+It is also possible to create compounds from Python dictionaries. This is purely implemented for syntactical convenience and shouldn't be relied upon as an actual data format. Consider the following example:
+```
+tag = TAG_Compound.from_dict("", {
+    'X': 1,
+    'Y': 5,
+    'Z': 7,
+    'Motion': [
+        0.5,
+        0.7,
+        1.2
+    ],
+    'Rotation': [
+        (90, 'f'),
+        (0, 'f')
+    ],
+    'Health': (20, 'f'),
+    'Armor': (10, 's'),
+    'Array': ('B', [10, 10, -120]),
+    'Scores': ('I', [100, -400, 15245]),
+    'Flags': [
+        {
+            'id': "can_fly",
+            'value': True
+        },
+        {
+            'id': "can_swim",
+            'value': False
+        }
+    ]
+})
+```
+Here, each key-value pair defined a new tag in the compound; the key corresponds to the name of the tag, and the value corresponds to its value, where the type of the tag is automatically determined based on the value's type. This defaults to `TAG_Int` for integer values and `TAG_Double` for decimal values, however, the tag's type may be explicitly defined using a tuple pair, where the first element indicates the value, and the second element is a character literal indicating the tag's type (i.e. 'b', 's', 'i', 'l', 'f' or 'd' corresponding to `TAG_Byte`, `TAG_Short`, `TAG_Int`, `TAG_Long`, `TAG_Float` and `TAG_Double` respectively).
+
+Lists can be defined using square brackets `[ ]` as per usual where each element in the list contains the values to be added to the NBT list. Other compound tags may also be defined using curly brackets `{ }`, in which case the same parsing process is applied recursively to that compound.
