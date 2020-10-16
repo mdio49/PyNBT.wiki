@@ -35,7 +35,8 @@ Note that if the indexed tag is of type `TAG_Compound` or `TAG_List`, then tag i
 For other tag types, if you really need to retrieve the actual `NBTTag` instance of the tag instead of just its value, then this is possible using the `get` function:
 ```
 tag = compound.get("Text")
-print(tag.value)
+tag.value = "My Even Newer Text"
+print(compound)  # Output: {'X': 35, 'Text': 'My Even Newer Text'}
 ```
 
 # Removing Tags
