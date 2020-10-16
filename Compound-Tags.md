@@ -1,0 +1,44 @@
+Compound tags are a special type of tag that contain an unordered collection of other tags. These tags can be of any type, including other compound tags themselves, which would form a tree-like structure. Compound tags can be initialised using the `TAG_Compound` class like any normal tag, however, unlike other tags, compound tags do not take a value as one of their arguments in the constructor.
+```
+import nbt
+from nbt.tags import *
+
+compound = TAG_Compound("MyComp")
+```
+
+# Adding Tags
+Tags can be added to the compound using the `add` function.
+```
+compound.add(TAG_Int("X", 35))
+compound.add(TAG_String("Text", "Hello"))
+```
+
+By default, this method will raise a `ValueError` if a tag with the given name already exists inside the compound, unless we set `replace=True`.
+```
+compound.add(TAG_String("Text", "My New Text"), replace=True)
+```
+
+Compound tags are converted into Python dictionaries when they are expressed as strings, thus we can view the current structure of the compound after executing the above lines of code by printing it directly to the console:
+ ```
+print(compound)
+# Output: {'X': 35, 'Text': 'My New Text'}
+```
+
+# Retrieving Tags
+Tags within the compound can be indexed by their name (similar to Python dictionaries), which allows the value of the tag to be extracted and modified:
+```
+print(compound["Text"])
+compound["X"] = 20
+```
+
+If you really need to get the actual `NBTTag` instance of the tag with the given name in the compound, then you can use the `get` function:
+```
+tag = compound.get("Text")
+print(tag.value)
+```
+
+# Removing Tags
+Tags can be removed from the compound using the `del` operator. For example; the following will remove the tag with the name "X" from the compound:
+```
+del compound["X"]
+```
