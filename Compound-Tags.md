@@ -20,8 +20,7 @@ compound.add(TAG_String("Text", "My New Text"), replace=True)
 
 Compound tags are converted into Python dictionaries when they are expressed as strings, thus we can view the current structure of the compound after executing the above lines of code by printing it directly to the console:
  ```
-print(compound)
-# Output: {'X': 35, 'Text': 'My New Text'}
+print(compound)  # Output: {'X': 35, 'Text': 'My New Text'}
 ```
 
 # Retrieving Tags
