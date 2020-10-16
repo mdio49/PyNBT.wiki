@@ -30,7 +30,9 @@ Tags within the compound can be indexed by their name (similar to Python diction
 print(compound['Text'])
 compound['X'] = 20
 ```
-Note that if the indexed tag is of type `TAG_Compound` or `TAG_List`, then tag indexing will return the entire `NBTTag` instance instead of the value of the tag (since these tag types don't necessarily have a value, strictly speaking). In these cases, the second line would be invalid, as you can't explicitly set a value for these tags. For other tag types, if you really need to retrieve the actual `NBTTag` instance of the tag, then this is possible using the `get` function:
+Note that if the indexed tag is of type `TAG_Compound` or `TAG_List`, then tag indexing will return the entire `NBTTag` instance instead of the value of the tag (since these tag types don't necessarily have a value, strictly speaking). In these cases, the second line would be invalid, as you can't explicitly set a value for these tags.
+
+For other tag types, if you really need to retrieve the actual `NBTTag` instance of the tag instead of just its value, then this is possible using the `get` function:
 ```
 tag = compound.get("Text")
 print(tag.value)
