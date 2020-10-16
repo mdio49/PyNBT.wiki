@@ -38,6 +38,7 @@ tag = compound.get("Text")
 tag.value = "My Even Newer Text"
 print(compound)  # Output: {'X': 35, 'Text': 'My Even Newer Text'}
 ```
+Notice how the `NBTTag` instance is still bound to the compound tag.
 
 # Removing Tags
 Tags can be removed from the compound using the `del` operator. For example; the following will remove the tag with the name "X" from the compound:
