@@ -1,4 +1,4 @@
-Compound tags are a special type of tag that contain an unordered collection of other tags. These tags can be of any type, including other compound tags themselves, which would form a tree-like structure. Compound tags can be initialised using the `TAG_Compound` class like any normal tag, however, unlike other tags, compound tags do not take a value as one of their arguments in the constructor.
+Compound tags are a special type of tag that contains an unordered collection of other tags. These tags can be of any type, including other compound tags themselves, which would form a tree-like structure. Compound tags can be initialised using the `TAG_Compound` class like any normal tag, however, unlike other tags, compound tags do not take a value as one of their arguments in the constructor.
 ```
 import nbt
 from nbt.tags import *
