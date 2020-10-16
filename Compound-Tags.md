@@ -13,7 +13,7 @@ compound.add(TAG_Int("X", 35))
 compound.add(TAG_String("Text", "Hello"))
 ```
 
-By default, this method will raise a `ValueError` if a tag with the given name already exists inside the compound, unless we set `replace=True`.
+By default, this method will fail if a tag with the given name already exists inside the compound, unless we set `replace=True`.
 ```
 compound.add(TAG_String("Text", "My New Text"), replace=True)
 ```
