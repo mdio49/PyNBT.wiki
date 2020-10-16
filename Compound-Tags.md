@@ -27,8 +27,8 @@ print(compound)
 # Retrieving Tags
 Tags within the compound can be indexed by their name (similar to Python dictionaries), which allows the value of the tag to be extracted and modified:
 ```
-print(compound["Text"])
-compound["X"] = 20
+print(compound['Text'])
+compound['X'] = 20
 ```
 
 If you really need to get the actual `NBTTag` instance of the tag with the given name in the compound, then you can use the `get` function:
@@ -40,5 +40,5 @@ print(tag.value)
 # Removing Tags
 Tags can be removed from the compound using the `del` operator. For example; the following will remove the tag with the name "X" from the compound:
 ```
-del compound["X"]
+del compound['X']
 ```
