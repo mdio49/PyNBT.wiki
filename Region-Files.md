@@ -19,5 +19,6 @@ Once a chunk is loaded into memory, we can access its NBT data by indexing the `
 ```
 chunk = region[(0, 0)]
 for entity in chunk["Level"]["Entities"]:
-    print(entity["Pos"])
+    pos = entity["Pos"]
+    print("(%.2f, %.2f, %.2f)" % (pos[0], pos[1], pos[2]))
 ```
