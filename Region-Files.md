@@ -36,3 +36,10 @@ region.save_chunk(0, 0)
 ```
 
 Alternatively, you can save all loaded chunks to the disk using the `save_all()` function.
+
+Note that neither of these chunks will unload the chunks for memory (i.e. they will still persist in memory and can be read/modified). If you wish to unload a chunk from memory, then you can do so using the `unload` function:
+```
+region.unload_chunk(0, 0)
+```
+
+Similarly as with `load` and `save`, you can use the `unload_all()` function to unload all loaded chunks from memory.
