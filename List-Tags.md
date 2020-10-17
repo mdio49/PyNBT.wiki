@@ -10,7 +10,7 @@ comp_list = TAG_List("Compounds", TAG_Compound)
 
 If `None` is used in place of the tag type, then the list's type will be undefined until a tag is first added to it, in which case it will assume the type of that tag. This is done for compatibility purposes as some Minecraft data files do not define the type of the list if it is empty; it is strongly recommended that you explicitly define it yourself.
 
-# Adding Items to Lists
+## Adding Items to Lists
 List tags are designed to be reminiscent of Python lists and follow a similar structure. In that sense, the functions `append` and `insert` are available and can be used to add items to the list in a similar manner to regular Python lists.
 ```
 int_list.append(5)
@@ -51,7 +51,7 @@ print(int_list)   # Output: [2, 5, 7, 10, 12]
 print(comp_list)  # Output: [{'A': 1, 'B': 2, 'C': 6}, {'A': 8, 'B': 5, 'C': 6}, {'A': 1, 'B': 5, 'C': 9}]
 ```
 
-# Indexing Tags
+## Indexing Tags
 Tags can be indexed from the list in a similar manner to Python lists:
 ```
 print(int_list[3])    # Output: 10
@@ -70,7 +70,7 @@ print(comp_list[{'B': 5}])          # Output: [{'A': 8, 'B': 5, 'C': 6}, {'A': 1
 print(comp_list[{'A': 1, 'C': 6}])  # Output: [{'A': 1, 'B': 2, 'C': 6}]
 ```
 
-# Iterating through Lists
+## Iterating through Lists
 List tags can be iterated in the exact same fashion as regular Python lists:
 ```
 count = 0
@@ -97,7 +97,7 @@ for comp in comp_list[{'C': 6}]:
     print(comp)
 ```
 
-# Removing Tags from Lists
+## Removing Tags from Lists
 Tags can be removed from lists using the `del` operator (similar to regular Python lists).
 ```
 del int_list[1]
