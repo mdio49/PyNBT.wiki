@@ -69,4 +69,4 @@ with nbt.RegionFile("r.0.0.mca") as region:
         for cmd_block in tile_entities[{'id': 'minecraft:command_block'}]:
             print(cmd_block['Command'])
 ```
-This is typically better style as each `RegionFile` instance maintains a file pointer for the region file so long as the instance is alive, hence this contains the lifetime of the `RegionFile` instance entirely within the `with` block, thus reducing the change of having lingering open file pointers.
+This is typically better style as each `RegionFile` instance maintains a file pointer for the region file so long as the instance is alive, hence this method contains the lifetime of the `RegionFile` instance entirely within the `with` block, thus reducing the change of having lingering open file pointers.
