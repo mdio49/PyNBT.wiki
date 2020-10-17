@@ -38,4 +38,4 @@ It is also possible to use Python's `with`-`as` structure with NBT files:
 with nbt.NBTFile("nbt.dat", mode='create') as file:
     file.root.add(TAG_Int("Test", 3))
 ```
-The file remains open as long as the `NBTFile` instance is alive (i.e. it will be closed automatically when the deconstructor for the `NBTFile` instance is called). You could use the `del` operator to close the file, however, with this structure, the lifetime of the `NBTFile` instance remains contained within the `with` block.
+The file remains open as long as the `NBTFile` instance is alive (i.e. it will be closed when the deconstructor for the `NBTFile` instance is called). You could use the `del` operator to close the file, however, with this structure, the lifetime of the `NBTFile` instance remains contained within the `with` block.
