@@ -38,4 +38,4 @@ It is also possible to use Python's `with`-`as` structure with NBT files:
 with nbt.NBTFile("nbt.dat", mode='create') as file:
     file.root.add(TAG_Int("Test", 3))
 ```
-The file is automatically closed when the deconstructor for the `NBTFile` instance is called, so there is no need to manually close it. However, with this structure, the lifetime of the `NBTFile` instance remains contained within the `with` block.
+The file is automatically closed when the deconstructor for the `NBTFile` instance is called, so there is no need to manually close it even without this method. However, with this structure, the lifetime of the `NBTFile` instance remains contained within the `with` block, which reduces the chance of having lingering open file pointers when you're not using them.
