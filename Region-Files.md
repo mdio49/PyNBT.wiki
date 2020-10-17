@@ -37,7 +37,7 @@ region.save_chunk(2, 8)
 
 Alternatively, you can save all loaded chunks to the disk using the `save_all()` function.
 
-You can also specify the type of compression that is used to compress the chunk in the region file (options are 'gzip', 'zlib' or 'none' for no compression). Minecraft uses 'zlib' for chunk compression by default, and there shouldn't be any good reason to change the compression type. However, it is made available for completion purposes:
+You can also specify the type of compression that is used to compress the chunk in the region file (options are 'gzip', 'zlib', or 'none' for no compression). Minecraft uses 'zlib' for chunk compression by default, and there shouldn't be any good reason to change the compression type. However, it is made available for completion purposes:
 ```
 region.save_chunk(2, 8, compression='gzip')
 ```
