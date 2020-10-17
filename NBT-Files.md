@@ -27,7 +27,7 @@ file.save()
 ```
 Note that the `save()` method must be used in order to save the NBT file to the disk after making changes to it.
 
-Another thing to point out is that most NBT files in Minecraft contain a single nameless compound tag inside the root tag of the NBT file, which contains all the other tags in the file. This means that the tags would need to be accessed via `root[""]` instead of just `root`, for example:
+Another thing to point out is that most NBT files in Minecraft contain a single nameless compound tag inside the root tag of the NBT file, which contains all the other tags in the file. This means that the tags would need to be accessed via `root[""]` instead of just `root`. Here is an example if we were to load a `level.dat` file from a Minecraft world:
 ```
 file2 = nbt.NBTFile("level.dat", mode='load')
 print(file2.root[""]["Data"]["LevelName"])
