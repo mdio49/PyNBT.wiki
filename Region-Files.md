@@ -7,11 +7,13 @@ region = nbt.RegionFile("r.0.0.mca")
 
 Note that this does not initially load all the chunks into memory as that would be time-consuming since the region file contains at most 32x32 = 1024 chunks. Instead, it just loads the header so it knows where to find each chunk.
 
+# Loading Chunks
 If you want to load all the chunks at once, then this can be done via the `load_all()` function, although this is not recommended unless you need to search through all the chunks in a region file. Instead, it is better to load only the chunks that you need into memory, which can be done via the `load` function, for example:
 ```
 region.load_chunk(2, 8)
 ```
 
+# Reading/Modifying Chunks
 Once a chunk is loaded into memory, we can access its NBT data by indexing the `RegionFile` instance with a tuple of 2 elements. For example; `region[(0, 0)]` would access the chunk data for chunk (0, 0) in the region file. This would then allow you to read and modify the `TAG_Compound` that contains all the data for the chunk (under the standard Minecraft [chunk format](https://minecraft.gamepedia.com/Chunk_format)). For example; the following would list the positions of all entities within the chunk:
 ```
 chunk = region[(2, 8)]
@@ -27,6 +29,7 @@ for x, z, chunk in region:
     print(data["xPos"], data["zPos"])
 ```
 
+# Saving Chunks
 Once you are done modifying the region file, you can save individual chunks using the `save` function, e.g.
 ```
 region.save_chunk(2, 8)
