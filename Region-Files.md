@@ -1,6 +1,7 @@
 Region files contain chunk data for a Minecraft world under the standard Minecraft [region file format](https://minecraft.gamepedia.com/Region_file_format) and [chunk format](https://minecraft.gamepedia.com/Chunk_format). They can be manipulated using the `RegionFile` class.
 ```
 import nbt
+
 region = nbt.RegionFile("r.0.0.mca")
 ```
 
