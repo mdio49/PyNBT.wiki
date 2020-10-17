@@ -15,10 +15,24 @@ region.load_chunk(1, 0)
 region.load_chunk(2, 8) 
 ```
 
-Once a chunk is loaded into memory, we can access its NBT data by indexing the `RegionFile` instance with a tuple of 2 elements. For example; `region[(0, 0)]` would access the chunk data for chunk (0, 0) in the region file. This would then allow you to read and modify the TAG_Compound that contains all the data for the chunk (under the standard Minecraft [chunk format](https://minecraft.gamepedia.com/Chunk_format)). For example; the following would list the positions of all entities within the chunk:
+Once a chunk is loaded into memory, we can access its NBT data by indexing the `RegionFile` instance with a tuple of 2 elements. For example; `region[(0, 0)]` would access the chunk data for chunk (0, 0) in the region file. This would then allow you to read and modify the `TAG_Compound` that contains all the data for the chunk (under the standard Minecraft [chunk format](https://minecraft.gamepedia.com/Chunk_format)). For example; the following would list the positions of all entities within the chunk:
 ```
 chunk = region[(0, 0)]
 for entity in chunk["Level"]["Entities"]:
     pos = entity["Pos"]
     print("(%.2f, %.2f, %.2f)" % (pos[0], pos[1], pos[2]))
 ```
+
+It is also possible to iterate through all chunks that have been loaded into memory:
+```
+for x, z, chunk in region:
+    data = chunk["Level"]
+    print(data["xPos"], data["zPos"])
+```
+
+Once you are done modifying the region file, you can save individual chunks using the `save` function, e.g.
+```
+region.save_chunk(0, 0)
+```
+
+Alternatively, you can save all loaded chunks to the disk using the `save_all()` function.
