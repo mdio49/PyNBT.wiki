@@ -6,7 +6,7 @@ from nbt.tags import *
 compound = TAG_Compound("MyComp")
 ```
 
-# Adding Tags
+## Adding Tags
 Tags can be added to the compound using the `add` function.
 ```
 compound.add(TAG_Int("X", 35))
@@ -24,7 +24,7 @@ print(compound)
 ```
 The output of the above code would be `{'X': 35, 'Text': 'My New Text'}`.
 
-# Retrieving Tags
+## Retrieving Tags
 Tags within the compound can be indexed by their name (similar to Python dictionaries), which allows the value of the tag to be extracted and modified:
 ```
 print(compound['Text'])
@@ -40,13 +40,13 @@ print(compound)  # Output: {'X': 35, 'Text': 'My Even Newer Text'}
 ```
 Notice how the `NBTTag` instance is still bound to the compound tag.
 
-# Removing Tags
+## Removing Tags
 Tags can be removed from the compound using the `del` operator. For example; the following will remove the tag with the name "X" from the compound:
 ```
 del compound['X']
 ```
 
-# Creating Compounds from Python Dictionaries
+## Creating Compounds from Python Dictionaries
 It is also possible to create compounds from Python dictionaries. This is purely implemented for syntactical convenience and shouldn't be relied upon as an actual data format. Consider the following example:
 ```
 tag = TAG_Compound.from_dict("NewComp", {
