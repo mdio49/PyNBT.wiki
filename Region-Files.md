@@ -64,8 +64,9 @@ Similar to NBT files, you can also use Python's `with`-`as` structure with regio
 ```
 import nbt, os
 
-for file in os.listdir("world/region"):
-    with nbt.RegionFile("r.0.0.mca") as region:
+path = "world/region"
+for file in os.listdir(path):
+    with nbt.RegionFile(os.path.join(path, file)) as region:
         region.load_all()
         for x, z, chunk in region:
             tile_entities = chunk['Level']['TileEntities']
