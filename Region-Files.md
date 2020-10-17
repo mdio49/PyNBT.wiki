@@ -7,13 +7,6 @@ region = nbt.RegionFile("r.0.0.mca")
 
 Note that this does not initially load all the chunks into memory as that would be time-consuming since the region file contains at most 32x32 = 1024 chunks. Instead, it just loads the header so it knows where to find each chunk.
 
-Similar to NBT files, you can also use Python's `with`-`as` structure with region files:
-```
-with nbt.RegionFile("r.0.0.mca") as region:
-    pass
-```
-This is typically better style as each `RegionFile` instance maintains a file pointer for the region file so long as the instance is alive, hence this contains the lifetime of the `RegionFile` instance entirely within the `with` block, thus reducing the change of having lingering open file pointers.
-
 ## Loading Chunks
 If you want to load all the chunks at once, then this can be done via the `load_all()` function, although this is not recommended unless you need to search through all the chunks in a region file. Instead, it is better to load only the chunks that you need into memory, which can be done via the `load_chunk` function, for example:
 ```
@@ -65,3 +58,15 @@ region.delete_chunk(6, 4)
 ```
 
 Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk had been previously loaded into memory. If the chunk was loaded into memory, then this function will **NOT** unload it from memory (you would need to manually unload it yourself).
+
+## With-As Blocks
+Similar to NBT files, you can also use Python's `with`-`as` structure with region files:
+```
+with nbt.RegionFile("r.0.0.mca") as region:
+    region.load_all()
+    for x, z, chunk in region:
+        tile_entities = chunk['Level']['TileEntities']
+        for cmd_block in tile_entities[{'id': 'minecraft:command_block'}]:
+            print(cmd_block['Command'])
+```
+This is typically better style as each `RegionFile` instance maintains a file pointer for the region file so long as the instance is alive, hence this contains the lifetime of the `RegionFile` instance entirely within the `with` block, thus reducing the change of having lingering open file pointers.
