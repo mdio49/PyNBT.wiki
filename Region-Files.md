@@ -8,7 +8,7 @@ region = nbt.RegionFile("r.0.0.mca")
 Note that this does not initially load all the chunks into memory as that would be time-consuming since the region file contains at most 32x32 = 1024 chunks. Instead, it just loads the header so it knows where to find each chunk.
 
 ## Loading Chunks
-If you want to load all the chunks at once, then this can be done via the `load_all()` function, although this is not recommended unless you need to search through all the chunks in a region file. Instead, it is better to load only the chunks that you need into memory, which can be done via the `load` function, for example:
+If you want to load all the chunks at once, then this can be done via the `load_all()` function, although this is not recommended unless you need to search through all the chunks in a region file. Instead, it is better to load only the chunks that you need into memory, which can be done via the `load_chunk` function, for example:
 ```
 region.load_chunk(2, 8)
 ```
@@ -30,7 +30,7 @@ for x, z, chunk in region:
 ```
 
 ## Saving Chunks
-Once you are done modifying the region file, you can save individual chunks using the `save` function, for example:
+Once you are done modifying the region file, you can save individual chunks using the `save_chunk` function, for example:
 ```
 region.save_chunk(2, 8)
 ```
@@ -38,12 +38,12 @@ region.save_chunk(2, 8)
 Alternatively, you can save all loaded chunks to the disk using the `save_all()` function.
 
 ## Unloading Chunks
-Note that none of the save methods will unload the chunks for memory (i.e. they will still persist in memory and can be read/modified). If you wish to unload a chunk from memory, then you can do so using the `unload` function:
+Note that none of the save methods will unload the chunks for memory (i.e. they will still persist in memory and can be read/modified). If you wish to unload a chunk from memory, then you can do so using the `unload_chunk` function:
 ```
 region.unload_chunk(2, 8)
 ```
 
-Similarly as with `load` and `save`, you can use the `unload_all()` function to unload all loaded chunks from memory.
+Similarly as with `load_chunk` and `save_chunk`, you can use the `unload_all()` function to unload all loaded chunks from memory.
 
 ## Deleting Chunks
 Chunks can be deleted from the world using the 'delete' function, for example:
