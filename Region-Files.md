@@ -30,7 +30,7 @@ for x, z, chunk in region:
 ```
 
 ## Saving Chunks
-Once you are done modifying the region file, you can save individual chunks using the `save` function, e.g.
+Once you are done modifying the region file, you can save individual chunks using the `save` function, for example:
 ```
 region.save_chunk(2, 8)
 ```
