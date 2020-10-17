@@ -60,13 +60,16 @@ region.delete_chunk(6, 4)
 Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk had been previously loaded into memory. If the chunk was loaded into memory, then this function will **NOT** unload it from memory (you would need to manually unload it yourself).
 
 ## With-As Blocks
-Similar to NBT files, you can also use Python's `with`-`as` structure with region files:
+Similar to NBT files, you can also use Python's `with`-`as` structure with region files, for example:
 ```
-with nbt.RegionFile("r.0.0.mca") as region:
-    region.load_all()
-    for x, z, chunk in region:
-        tile_entities = chunk['Level']['TileEntities']
-        for cmd_block in tile_entities[{'id': 'minecraft:command_block'}]:
-            print(cmd_block['Command'])
+import nbt, os
+
+for file in os.listdir("world/region"):
+    with nbt.RegionFile("r.0.0.mca") as region:
+        region.load_all()
+        for x, z, chunk in region:
+            tile_entities = chunk['Level']['TileEntities']
+            for cmd_block in tile_entities[{'id': 'minecraft:command_block'}]:
+                print(cmd_block['Command'])
 ```
 This is typically better style as each `RegionFile` instance maintains a file pointer for the region file so long as the instance is alive, hence this contains the lifetime of the `RegionFile` instance entirely within the `with` block, thus reducing the change of having lingering open file pointers.
