@@ -57,4 +57,4 @@ Chunks can be deleted from the world using the 'delete' function, for example:
 region.delete_chunk(6, 4)
 ```
 
-Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk had been previously loaded into memory. If the chunk had been loaded into memory, then this function will **NOT** unload it from memory (you would need to manually unload it yourself).
+Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk had been previously loaded into memory. If the chunk was loaded into memory, then this function will **NOT** unload it from memory (you would need to manually unload it yourself).
