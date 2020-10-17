@@ -44,3 +44,11 @@ region.unload_chunk(2, 8)
 ```
 
 Similarly as with `load` and `save`, you can use the `unload_all()` function to unload all loaded chunks from memory.
+
+## Deleting Chunks
+Chunks can be deleted from the world using the 'delete' function, for example:
+```
+region.delete_chunk(6, 4)
+```
+
+Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk has been loaded into memory. If the chunk has been loaded into memory, then this will not unload it.
