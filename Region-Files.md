@@ -22,7 +22,7 @@ for entity in chunk["Level"]["Entities"]:
     print("(%.2f, %.2f, %.2f)" % (pos[0], pos[1], pos[2]))
 ```
 
-It is also possible to iterate through all chunks that have been loaded into memory:
+It is also possible to iterate through all chunks that have been loaded into memory (if we were to load more chunks):
 ```
 for x, z, chunk in region:
     data = chunk["Level"]
