@@ -16,4 +16,19 @@ Each `NBTFile` contains a root compound tag, which can be accessed via the `root
 ```
 file.root.add(TAG_Int("A", 100))
 file.root.add(TAG_String("Text", "Hello"))
+
+comp = TAG_Compound("Position")
+comp.add(TAG_Double("X": 10.5))
+comp.add(TAG_Double("Y": -8.25))
+comp.add(TAG_Double("Z": 6.4))
+file.root.add(comp)
+
+file.save()
+```
+Note that the `save()` method must be used in order to save the NBT file to the disk after making changes to it.
+
+Another thing to point out is that most NBT files in Minecraft contain a single nameless compound tag inside the root tag of the NBT file which contains all the other tags for the NBT file. This means that the tags would need to be accessed in `root[""]` instead of just `root`, for example:
+```
+file2 = nbt.NBTFile("level.dat", mode='load')
+print(file2.root[""]["Data"]["LevelName"])
 ```
