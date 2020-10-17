@@ -32,3 +32,10 @@ Another thing to point out is that most NBT files in Minecraft contain a single 
 file2 = nbt.NBTFile("level.dat", mode='load')
 print(file2.root[""]["Data"]["LevelName"])
 ```
+
+It is also possible to use Python's `with`-`as` structure with NBT files:
+```
+with nbt.NBTFile("nbt.dat", mode='create') as file:
+    file.root.add(TAG_Int("Test", 3))
+```
+The file is automatically closed when the deconstructor for the `NBTFile` instance is called, so there is no need to manually close it. However, with this structure, the lifetime of the `NBTFile` instance remains contained within the `with`-`as` block.
