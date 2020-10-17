@@ -62,15 +62,11 @@ Note that this function purely operates on the actual region file located on the
 ## With-As Blocks
 Similar to NBT files, you can also use Python's `with`-`as` structure with region files, for example:
 ```
-import nbt, os
-
-path = "world/region"
-for file in os.listdir(path):
-    with nbt.RegionFile(os.path.join(path, file)) as region:
-        region.load_all()
-        for x, z, chunk in region:
-            tile_entities = chunk['Level']['TileEntities']
-            for cmd_block in tile_entities[{'id': 'minecraft:command_block'}]:
-                print(cmd_block['Command'])
+with nbt.RegionFile("r.0.0.mca") as region:
+    region.load_all()
+    for x, z, chunk in region:
+        tile_entities = chunk['Level']['TileEntities']
+        for cmd_block in tile_entities[{'id': 'minecraft:command_block'}]:
+            print(cmd_block['Command'])
 ```
 This is typically better style as each `RegionFile` instance maintains a file pointer for the region file so long as the instance is alive, hence this contains the lifetime of the `RegionFile` instance entirely within the `with` block, thus reducing the change of having lingering open file pointers.
