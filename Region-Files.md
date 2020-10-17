@@ -43,7 +43,7 @@ Note that none of the save methods will unload the chunks for memory (i.e. they 
 region.unload_chunk(2, 8)
 ```
 
-Similarly as with `load_chunk` and `save_chunk`, you can use the `unload_all()` function to unload all chunks from memory.
+Similarly, as with loading and saving, you can use the `unload_all()` function to unload all loaded chunks from memory.
 
 ## Deleting Chunks
 Chunks can be deleted from the world using the 'delete' function, for example:
