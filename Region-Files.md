@@ -37,6 +37,11 @@ region.save_chunk(2, 8)
 
 Alternatively, you can save all loaded chunks to the disk using the `save_all()` function.
 
+You can also specify the type of compression that is used to compress the chunk in the region file (options are 'gzip', 'zlib' or 'none' for no compression). Minecraft uses 'zlib' for chunk compression by default, and there shouldn't be any good reason to change the compression type. However, it is made available for completion purposes:
+```
+region.save_chunk(2, 8, compression='gzip')
+```
+
 ## Unloading Chunks
 Note that none of the save methods will unload the chunks for memory (i.e. they will still persist in memory and can be read/modified). If you wish to unload a chunk from memory, then you can do so using the `unload_chunk` function:
 ```
@@ -51,4 +56,4 @@ Chunks can be deleted from the world using the 'delete' function, for example:
 region.delete_chunk(6, 4)
 ```
 
-Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk has been loaded into memory. If the chunk has been loaded into memory, then this will not unload it.
+Note that this function purely operates on the actual region file located on the disk, and will therefore directly remove the chunk from the region file irrespective of whether or not the chunk has been loaded into memory, however, if the chunk was loaded into memory, then this function will unload it automatically.
