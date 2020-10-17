@@ -7,9 +7,7 @@ region = nbt.RegionFile("r.0.0.mca")
 
 Note that this does not initially load all the chunks into memory as that would be time-consuming since the region file contains at most 32x32 = 1024 chunks. Instead, it just loads the header so it knows where to find each chunk.
 
-If you want to load all the chunks at once, then this can be done via the `load_all()` function, although this is not recommended unless you need to search through all the chunks in a region file.
-
-Instead, it is better to load only the chunks that you need into memory, which can be done via the `load` function, for example:
+If you want to load all the chunks at once, then this can be done via the `load_all()` function, although this is not recommended unless you need to search through all the chunks in a region file. Instead, it is better to load only the chunks that you need into memory, which can be done via the `load` function, for example:
 ```
 region.load_chunk(0, 0)
 region.load_chunk(0, 1)
